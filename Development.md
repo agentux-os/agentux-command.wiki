@@ -14,7 +14,7 @@ curl -s -X POST localhost:8080/v1/enrollment-tokens -H 'Authorization: Bearer de
   -d '{"organizationId":"org-demo"}'
 aux node enroll http://<this-host>:8080          # paste the token
 systemctl --user enable --now agentux-gateway
-curl -s localhost:8080/v1/nodes
+curl -s localhost:8080/v1/nodes -H 'Authorization: Bearer demo-observer'
 ```
 
 The fleet console in [agentux-apps](https://github.com/agentux-os/agentux-apps) (`apps/command`) is a UI for the same routes; it must be served from Command's origin (no CORS).

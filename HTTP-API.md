@@ -11,7 +11,7 @@ Operators authenticate with `Authorization: Bearer …`. Today only the demo tok
 | `POST /v1/nodes/{id}/revoke` | `node.enroll` | Cut a node off and close its connection |
 | `POST /v1/protocol/messages` | a node | AUXP messages: `node.hello`, `node.heartbeat`, events |
 | `GET /v1/protocol/connect?nodeId=` | a node | The command connection (WebSocket); answers with `X-AgentUX-Command-Instance` |
-| `GET /v1/nodes` | anyone (**not authenticated yet**) | Every node: version, heartbeat, capacity, agent CLIs, limits, runs, approvals, `connected` |
+| `GET /v1/nodes` | `organization.read` | Every node: version, heartbeat, capacity, agent CLIs, limits, runs, approvals, `connected` |
 | `POST /v1/nodes/{id}/commands` | `node.command` | Send a command — see [[Node Commands\|Node-Commands]] |
 | `GET /v1/office/projection?organizationId=` | `organization.read` | The Office read model |
 | `POST /v1/approvals/{id}/resolve` | `approval.decide` | Decide an approval (needs an idempotency key; a retry replays the first decision) |
