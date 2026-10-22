@@ -4,7 +4,7 @@
 podman run -d --name pg -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:16
 AGENTUX_COMMAND_DATABASE_URL='postgres://postgres:dev@localhost:5432/postgres?sslmode=disable' \
 AGENTUX_COMMAND_PUBLIC_URL=http://localhost:8080 \
-go run ./cmd/agentux-command
+cargo run --bin agentux-command
 ```
 
 Then issue a token and enroll a node (an AgentUX machine, or agentux-core's `aux` on Linux):
@@ -22,7 +22,16 @@ The fleet console in [agentux-apps](https://github.com/agentux-os/agentux-apps) 
 ## Tests
 
 ```sh
-go test ./...
+cargo test
+cargo clippy --all-targets -- -D warnings
 ```
 
 The PostgreSQL tests run when `AGENTUX_COMMAND_TEST_DATABASE_URL` points at a test database; without it they are skipped and the in-memory stores are still tested. `scripts/validate-bundle.mjs` checks the deploy bundle.
+
+## The image
+
+```sh
+podman build -t agentux-command -f Containerfile .
+```
+
+CI builds it for amd64 and arm64 on every pull request; `main` publishes `:main` and `:sha-<12>`, a `vX.Y.Z` tag matching `Cargo.toml` publishes `:X.Y.Z` and `:latest`.

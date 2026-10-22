@@ -1,4 +1,4 @@
-**AgentUX Command** is the remote control plane: one server that many AgentUX nodes report to and take commands from. It is a Go HTTP/WebSocket service backed by PostgreSQL, deployed as rootless Podman Quadlets on a machine with the Command Server profile.
+**AgentUX Command** is the remote control plane: one server that many AgentUX nodes report to and take commands from. It is a Rust HTTP/WebSocket service (axum, tokio-postgres) backed by PostgreSQL, deployed as rootless Podman Quadlets on a machine with the Command Server profile.
 
 Command **never** runs agents and never touches a node's database or socket. Each node's `agentuxd` stays the authority for its runs; Command speaks to the node's gateway over [AUXP](https://github.com/agentux-os/agentux-protocol), and the node's policy decides what it accepts.
 

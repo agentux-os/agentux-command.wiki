@@ -1,4 +1,4 @@
-The `deploy/` bundle runs everything as rootless Podman Quadlets — PostgreSQL, Temporal, NATS, MinIO and Command — with no RPM and no change to `/usr`. Full runbook: [`deploy/README.md`](https://github.com/agentux-os/agentux-command/blob/main/deploy/README.md).
+The `deploy/` bundle runs everything as rootless Podman Quadlets — PostgreSQL, NATS, MinIO and Command — with no RPM and no change to `/usr`. Full runbook: [`deploy/README.md`](https://github.com/agentux-os/agentux-command/blob/main/deploy/README.md).
 
 ## Bootstrap
 
@@ -11,7 +11,7 @@ On a machine with the Command Server profile (which creates `/var/lib/agentux/co
    printf '%s' "$MINIO_ROOT_USER"     | podman secret create agentux-command-minio-root-user -
    printf '%s' "$MINIO_ROOT_PASSWORD" | podman secret create agentux-command-minio-root-password -
    ```
-3. Copy `deploy/quadlet/*` to `/etc/containers/systemd/`, pin the Command image by digest.
+3. Copy `deploy/quadlet/*` to `/etc/containers/systemd/`, pin the Command image (`ghcr.io/agentux-os/agentux-command`, built for amd64 and arm64) by digest.
 4. `systemctl daemon-reload` and start the units in dependency order.
 
 ## Configuration
